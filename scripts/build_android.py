@@ -5,11 +5,15 @@ import json
 
 
 ROOT = Path(__file__).resolve().parent.parent
-# Explicit mobile domains used by mainland apps, including names absent from older geo snapshots.
-MOBILE_CN = """
+# Service domains take precedence even if a CDN answers with an overseas IP.
+WECHAT = """
 qq.com weixin.com wechat.com wechatpay.com weixinbridge.com tenpay.com gtimg.com qpic.cn qlogo.cn
+""".split()
+CHAOXING = """
 chaoxing.com chaoxing.cc chaoxingv.com xuexitong.com xuexi365.com xuexi365.net cldisk.com
 cxbiji.com 5read.com superlib.com superlib.net sslibrary.com xxtmail.com ssreader.com.cn ssvideo.cn
+""".split()
+MOBILE_CN = WECHAT + CHAOXING + """
 taobao.com tmall.com tbcdn.cn alicdn.com alipay.com alipayobjects.com jd.com 360buyimg.com
 meituan.com meituan.net dianping.com ele.me yangkeduo.com pinduoduo.com douyin.com douyinvod.com
 douyinpic.com snssdk.com bilibili.com bilivideo.com hdslb.com biliapi.net xiaohongshu.com
@@ -51,15 +55,11 @@ def build(source, destination):
         domestic += [f'IP-CIDR,{network}' for network in collapse_addresses(n for n in networks if n.version == family)]
     # The dot matches dotted hostnames even if DNS has no answer. Both address families cover IP-only traffic.
     fallback = ['DOMAIN-KEYWORD,.', 'IP-CIDR,0.0.0.0/0', 'IP-CIDR,::/0']
-    # A remote subscription has a single policy. With a DIRECT default, P or (not D and F)
-    # exactly reproduces the ordered PROXY / DIRECT / PROXY decisions of the three providers.
-    def logical(operator, clauses):
-        return operator + ',(' + ','.join('(' + rule + ')' for rule in clauses) + ')'
-
-    direct_match = logical('OR', dict.fromkeys(domestic))
-    fallback_match = logical('OR', fallback)
-    proxy_remainder = logical('AND', [logical('NOT', [direct_match]), fallback_match])
-    single = priority + [proxy_remainder]
+    # DoggyGo prepends this provider to its built-in ChatGPT, node, and GEOIP rules.
+    # Match only service domains so a domestic DNS answer cannot capture a GPT request.
+    single = names('DOMAIN-SUFFIX', WECHAT + CHAOXING + [
+        'servicewechat.com', 'wechatpay.cn', 'dns.weixin.qq.com.cn', 'xuexi365.com.cn',
+    ])
     for filename, rows in [('bobo-overseas-priority.list', priority), ('bobo-cn-direct.list', domestic),
                            ('bobo-proxy-fallback.list', fallback), ('bobo-one.list', single)]:
         (destination / filename).write_text('\n'.join(dict.fromkeys(rows)) + '\n', encoding='utf-8')
