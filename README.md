@@ -3,16 +3,17 @@ rules mod for vpn
 
 ## 安卓狗狗加速 3 手机规则
 
-在「规则 → ＋ 远程规则」添加「国内直连」，并将两条规则都勾选。规则从上往下匹配，列表顺序如下。
+在安卓狗狗加速 3 的「规则 → ＋ 远程规则」添加订阅，选择表中的策略并勾选启用。ChatGPT 在同一节点全局可用、规则模式不可用时，可将「ChatGPT 专用」放在第一位。它只用普通域名规则匹配 Android 客户端、登录验证、会话与资源域名。
 
 | 顺序 | 远程规则 | 手机策略 |
 | --- | --- | --- |
-| 1 | [国内直连](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-cn-direct.list) | `DIRECT` |
-| 2 | [无敌](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/compat-tests/bobo-proxy-candidate-v1.list) | `PROXY` |
+| 1 | [ChatGPT 专用](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-chatgpt-proxy.list) | `PROXY` |
+| 2 | [国内直连](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-cn-direct.list) | `DIRECT` |
+| 3 | [无敌](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/compat-tests/bobo-proxy-candidate-v1.list) | `PROXY` |
 
-「国内直连」包含微信消息、支付、图片和超星学习通登录、课程、视频、网盘所用的域名，也覆盖常用购物、音视频、地图服务和局域网。能识别安卓应用身份的客户端还可按微信和学习通的包名直连。其他国内域名和地址通过客户端的 GeoSite 和 GeoIP 库匹配。两条规则都未命中的请求由客户端后续规则处理。
+「国内直连」包含微信消息、支付、图片和超星学习通登录、课程、视频、网盘所用的域名，也覆盖常用购物、音视频、地图服务和局域网。能识别安卓应用身份的客户端还可按微信和学习通的包名直连。其他国内域名和地址通过客户端的 GeoSite 和 GeoIP 库匹配。所有订阅均未命中的请求由客户端后续规则处理。
 
-在 Mac 的独立 Mihomo v1.19.33 内核上按上述顺序加载两份文本，用单独的默认出站区分「明确命中直连」和「均未命中」。148 项 TCP 和 5 项 UDP 分流验证通过，包括微信消息、支付、图片、学习通登录与课程、国内 IPv4 / IPv6 和海外代理对照。安卓真机的应用身份识别与应用内收发仍待验证。
+在 Mac 的独立 Mihomo v1.19.33 内核上对「国内直连」「无敌」两份文本按顺序加载，用单独的默认出站区分「明确命中直连」和「均未命中」。148 项 TCP 和 5 项 UDP 分流验证通过，包括微信消息、支付、图片、学习通登录与课程、国内 IPv4 / IPv6 和海外代理对照。安卓真机的应用身份识别与应用内收发仍待验证。
 
 ## 分流规则 2.3.3（2026-11-18）
 
