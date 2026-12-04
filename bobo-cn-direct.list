@@ -1,0 +1,114 @@
+# Bobo mainland direct | Mihomo classical text | v1
+# Choose DIRECT for this URL, enable it, and place it above the existing PROXY list.
+
+# WeChat and Tencent messaging, media and payments
+DOMAIN-SUFFIX,qq.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,wechatpay.com
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,wesure100.com
+
+# Chaoxing / Xuexitong: login, courses, libraries, video and storage
+DOMAIN-SUFFIX,chaoxing.com
+DOMAIN-SUFFIX,chaoxing.cc
+DOMAIN-SUFFIX,chaoxingv.com
+DOMAIN-SUFFIX,xuexitong.com
+DOMAIN-SUFFIX,xuexi365.com
+DOMAIN-SUFFIX,xuexi365.net
+DOMAIN-SUFFIX,cldisk.com
+DOMAIN-SUFFIX,cxbiji.com
+DOMAIN-SUFFIX,5read.com
+DOMAIN-SUFFIX,superlib.com
+DOMAIN-SUFFIX,superlib.net
+DOMAIN-SUFFIX,sslibrary.com
+DOMAIN-SUFFIX,xxtmail.com
+DOMAIN-SUFFIX,ssreader.com.cn
+DOMAIN-SUFFIX,ssvideo.cn
+
+# Common mainland shopping, payments, logistics and local services
+DOMAIN-SUFFIX,taobao.com
+DOMAIN-SUFFIX,tmall.com
+DOMAIN-SUFFIX,tbcdn.cn
+DOMAIN-SUFFIX,alicdn.com
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,alipayobjects.com
+DOMAIN-SUFFIX,jd.com
+DOMAIN-SUFFIX,360buyimg.com
+DOMAIN-SUFFIX,meituan.com
+DOMAIN-SUFFIX,meituan.net
+DOMAIN-SUFFIX,dianping.com
+DOMAIN-SUFFIX,ele.me
+DOMAIN-SUFFIX,yangkeduo.com
+DOMAIN-SUFFIX,pinduoduo.com
+
+# Common mainland social, video, music, maps and search services
+DOMAIN-SUFFIX,douyin.com
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,douyinpic.com
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,edge-byted.com
+DOMAIN-SUFFIX,haimian.com
+DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,bilivideo.com
+DOMAIN-SUFFIX,hdslb.com
+DOMAIN-SUFFIX,biliapi.net
+DOMAIN-SUFFIX,xiaohongshu.com
+DOMAIN-SUFFIX,xhscdn.com
+DOMAIN-SUFFIX,xhslink.com
+DOMAIN-SUFFIX,weibo.com
+DOMAIN-SUFFIX,weibo.cn
+DOMAIN-SUFFIX,sinaimg.cn
+DOMAIN-SUFFIX,baidu.com
+DOMAIN-SUFFIX,bdstatic.com
+DOMAIN-SUFFIX,amap.com
+DOMAIN-SUFFIX,autonavi.com
+DOMAIN-SUFFIX,163.com
+DOMAIN-SUFFIX,126.net
+DOMAIN-SUFFIX,ydshengxue.com
+DOMAIN-SUFFIX,alivecdn.com
+DOMAIN-SUFFIX,zhihu.com
+DOMAIN-SUFFIX,zhimg.com
+
+# Mainland country-code domains, campus networks and local names
+DOMAIN-SUFFIX,cn
+DOMAIN-SUFFIX,localhost
+DOMAIN-SUFFIX,local
+DOMAIN-SUFFIX,lan
+DOMAIN-SUFFIX,home.arpa
+
+# Android package matches when the VPN supplies application identity
+PROCESS-NAME,com.tencent.mm
+PROCESS-NAME,com.chaoxing.mobile
+
+# Exact direct exceptions shared with the PROXY list
+DOMAIN,fonts.googleapis.com
+DOMAIN,fonts.gstatic.com
+DOMAIN,fontfiles.googleapis.com
+DOMAIN,connectivitycheck.gstatic.com
+DOMAIN,dl.google.com
+DOMAIN,dl.l.google.com
+
+# Local names and addresses
+DOMAIN-REGEX,^[^.]+$
+IP-CIDR,0.0.0.0/8,no-resolve
+IP-CIDR,10.0.0.0/8,no-resolve
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR,127.0.0.0/8,no-resolve
+IP-CIDR,169.254.0.0/16,no-resolve
+IP-CIDR,172.16.0.0/12,no-resolve
+IP-CIDR,192.168.0.0/16,no-resolve
+IP-CIDR,224.0.0.0/4,no-resolve
+IP-CIDR,255.255.255.255/32,no-resolve
+IP-CIDR6,::/128,no-resolve
+IP-CIDR6,::1/128,no-resolve
+IP-CIDR6,fc00::/7,no-resolve
+IP-CIDR6,fe80::/10,no-resolve
+IP-CIDR6,ff00::/8,no-resolve
+
+# Other mainland domains and destinations, using the client geo databases
+AND,((NOT,((OR,((DOMAIN-SUFFIX,openai.com),(DOMAIN-SUFFIX,chatgpt.com),(DOMAIN-SUFFIX,oaistatic.com),(DOMAIN-SUFFIX,oaiusercontent.com),(DOMAIN-SUFFIX,workos.com),(DOMAIN-SUFFIX,github.com),(DOMAIN-SUFFIX,githubusercontent.com),(DOMAIN-SUFFIX,githubassets.com),(DOMAIN-SUFFIX,anthropic.com),(DOMAIN-SUFFIX,claude.ai),(DOMAIN-SUFFIX,huggingface.co),(DOMAIN-SUFFIX,replicate.com),(DOMAIN-SUFFIX,google.com),(DOMAIN-SUFFIX,googleapis.com),(DOMAIN-SUFFIX,gstatic.com),(DOMAIN-SUFFIX,googleusercontent.com),(DOMAIN-SUFFIX,youtube.com),(DOMAIN-SUFFIX,ytimg.com),(DOMAIN-SUFFIX,googlevideo.com),(DOMAIN-SUFFIX,npmjs.org),(DOMAIN-SUFFIX,npmjs.com),(DOMAIN-SUFFIX,pypi.org),(DOMAIN-SUFFIX,pythonhosted.org),(DOMAIN-SUFFIX,docker.com),(DOMAIN-SUFFIX,docker.io),(DOMAIN-SUFFIX,telegram.org),(DOMAIN-SUFFIX,t.me),(DOMAIN-SUFFIX,x.com),(DOMAIN-SUFFIX,twitter.com),(DOMAIN-SUFFIX,twimg.com),(DOMAIN-SUFFIX,facebook.com),(DOMAIN-SUFFIX,instagram.com),(DOMAIN-SUFFIX,threads.net),(DOMAIN-SUFFIX,labs.google),(DOMAIN-SUFFIX,colab.google),(DOMAIN-SUFFIX,colab.dev),(DOMAIN-SUFFIX,cloudshell.dev),(GEOSITE,google),(GEOSITE,youtube))))),(OR,((GEOSITE,cn),(AND,((NOT,((GEOSITE,geolocation-!cn))),(OR,((GEOIP,LAN),(GEOIP,CN))))))))
