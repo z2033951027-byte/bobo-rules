@@ -51,8 +51,17 @@ def build(source, destination):
         domestic += [f'IP-CIDR,{network}' for network in collapse_addresses(n for n in networks if n.version == family)]
     # The dot matches dotted hostnames even if DNS has no answer. Both address families cover IP-only traffic.
     fallback = ['DOMAIN-KEYWORD,.', 'IP-CIDR,0.0.0.0/0', 'IP-CIDR,::/0']
+    # A remote subscription has a single policy. With a DIRECT default, P or (not D and F)
+    # exactly reproduces the ordered PROXY / DIRECT / PROXY decisions of the three providers.
+    def logical(operator, clauses):
+        return operator + ',(' + ','.join('(' + rule + ')' for rule in clauses) + ')'
+
+    direct_match = logical('OR', dict.fromkeys(domestic))
+    fallback_match = logical('OR', fallback)
+    proxy_remainder = logical('AND', [logical('NOT', [direct_match]), fallback_match])
+    single = priority + [proxy_remainder]
     for filename, rows in [('bobo-overseas-priority.list', priority), ('bobo-cn-direct.list', domestic),
-                           ('bobo-proxy-fallback.list', fallback)]:
+                           ('bobo-proxy-fallback.list', fallback), ('bobo-one.list', single)]:
         (destination / filename).write_text('\n'.join(dict.fromkeys(rows)) + '\n', encoding='utf-8')
 
 
