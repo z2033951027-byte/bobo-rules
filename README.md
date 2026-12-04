@@ -1,19 +1,21 @@
 # bobo-rules
 rules mod for vpn
 
-## 安卓狗狗加速 3 手机规则
+## 安卓狗狗加速 3 通用分流
 
-在安卓狗狗加速 3 的「规则 → ＋ 远程规则」添加订阅，选择表中的策略并勾选启用。ChatGPT 在同一节点全局可用、规则模式不可用时，可将「ChatGPT 专用」放在第一位。它只用普通域名规则匹配 Android 客户端、登录验证、会话与资源域名。
+手机选「规则模式」，在「规则」里按下面的顺序勾选三条远程规则。「国内直连」沿用原 URL，在手机上刷新即可。原「无敌」可以编辑 URL 改成第三条，第三条策略仍为 PROXY。已经添加的 ChatGPT 专用规则可以取消勾选。
 
-| 顺序 | 远程规则 | 手机策略 |
+| 顺序 | 订阅 | 策略 |
 | --- | --- | --- |
-| 1 | [ChatGPT 专用](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-chatgpt-proxy.list) | `PROXY` |
-| 2 | [国内直连](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-cn-direct.list) | `DIRECT` |
-| 3 | [无敌](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/compat-tests/bobo-proxy-candidate-v1.list) | `PROXY` |
+| 1 | [常用海外服务](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-overseas-priority.list) | PROXY |
+| 2 | [国内直连](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-cn-direct.list) | DIRECT |
+| 3 | [其余走节点](https://raw.githubusercontent.com/z2033951027-byte/bobo-rules/main/bobo-proxy-fallback.list) | PROXY |
 
-「国内直连」包含微信消息、支付、图片和超星学习通登录、课程、视频、网盘所用的域名，也覆盖常用购物、音视频、地图服务和局域网。能识别安卓应用身份的客户端还可按微信和学习通的包名直连。其他国内域名和地址通过客户端的 GeoSite 和 GeoIP 库匹配。所有订阅均未命中的请求由客户端后续规则处理。
+第一条让常用的搜索、社交、视频、开发和 AI 服务直接选择当前节点，即使本地 DNS 给出国内地址。第二条根据国内域名、局域网和大陆 IPv4/IPv6 网段选择直连，涵盖微信、学习通和校园、购物、支付及音视频服务。第三条接住其余带点的域名和 IPv4/IPv6 目的地址，新海外站点也会走节点。国内外 CDN 共用域名时，实际分流取决于匹配顺序和解析结果。
 
-在 Mac 的独立 Mihomo v1.19.33 内核上对「国内直连」「无敌」两份文本按顺序加载，用单独的默认出站区分「明确命中直连」和「均未命中」。148 项 TCP 和 5 项 UDP 分流验证通过，包括微信消息、支付、图片、学习通登录与课程、国内 IPv4 / IPv6 和海外代理对照。安卓真机的应用身份识别与应用内收发仍待验证。
+文本逐行列出 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD 或 IP-CIDR。国内数据来自本仓库固定版本的 bobo-final-proxy.json，辅以手机常用域名。在仓库根目录运行 `python3 scripts/build_android.py` 可重新生成三份文本。它们随仓库提交发布。Android 客户端何时刷新由客户端决定。
+
+本次在独立的 Mac Mihomo 规则模式下回放 167 项 TCP 和 5 项 UDP，涵盖已知国内外域名、未知国内外地址、局域网以及 IPv4/IPv6。测试验证了规则选择的出站。安卓真机导入、实际 DNS 与节点长期质量需在手机上验证。
 
 ## 分流规则 2.3.3（2026-11-18）
 
